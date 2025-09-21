@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light Theme with Soft Gradients and Pale Tones */
+    --background: 220 20% 98%; /* Very light blue-gray */
+    --foreground: 220 15% 25%; /* Dark gray for text */
+
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 220 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 25%;
+
+    --primary: 220 70% 60%; /* Soft blue primary */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 95%; /* Very light gray */
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 220 15% 94%; /* Light muted background */
+    --muted-foreground: 220 10% 45%; /* Medium gray text */
+
+    --accent: 200 80% 70%; /* Soft cyan accent */
+    --accent-foreground: 220 15% 25%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%; /* Light border */
+    --input: 220 15% 96%; /* Very light input background */
+    --ring: 220 70% 60%;
+
+    --radius: 0.75rem; /* Rounded corners */
+
+    /* Custom Light Theme Colors */
+    --primary-light: 220 70% 85%; /* Light blue */
+    --primary-medium: 220 70% 60%; /* Medium blue */
+    --primary-dark: 220 70% 45%; /* Darker blue */
+    --background-soft: 220 30% 96%; /* Soft background */
+    
+    /* Light Theme Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 85%), hsl(200 80% 85%), hsl(240 60% 90%));
+    --gradient-text: linear-gradient(90deg, hsl(220 70% 60%), hsl(200 80% 70%), hsl(220 15% 25%));
+    --gradient-button: linear-gradient(135deg, hsl(220 70% 60%), hsl(200 80% 70%));
+    --gradient-background: linear-gradient(135deg, hsl(220 30% 98%), hsl(200 30% 96%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 30% 98%));
+
+    /* Soft Shadows */
+    --shadow-sm: 0 1px 3px hsl(220 15% 25% / 0.1);
+    --shadow-md: 0 4px 6px hsl(220 15% 25% / 0.1);
+    --shadow-lg: 0 10px 15px hsl(220 15% 25% / 0.1);
+    --shadow-xl: 0 20px 25px hsl(220 15% 25% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Chat Colors */
+    --chat-sent: 220 70% 85%; /* Light blue for sent messages */
+    --chat-received: 220 15% 92%; /* Light gray for received messages */
+    --chat-sent-foreground: 220 70% 20%;
+    --chat-received-foreground: 220 15% 25%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  /* Font weight utilities */
+  .font-light {
+    font-weight: 300;
+  }
+  
+  .font-normal {
+    font-weight: 400;
+  }
+  
+  .font-medium {
+    font-weight: 500;
+  }
+  
+  .font-semibold {
+    font-weight: 600;
+  }
+  
+  .font-bold {
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Landing page font (preserved) */
+  .michroma-regular {
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Modern font utilities */
+  .inter-light {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+  }
+
+  .inter-regular {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+  }
+
+  .inter-medium {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+  }
+
+  .inter-semibold {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+  }
+
+  .inter-bold {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+  }
+
+  .poppins-light {
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+  }
+
+  .poppins-regular {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+  }
+
+  .poppins-medium {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+  }
+
+  .poppins-semibold {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+  }
+
+  .poppins-bold {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+  }
+
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-effect {
+    filter: drop-shadow(var(--shadow-glow));
+  }
+
+  .hero-button {
+    background: var(--gradient-button);
+    transition: var(--transition-glow);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow), var(--shadow-primary);
+  }
+
+  /* New utility classes for consistent styling */
+  .service-card {
+    @apply bg-card border border-border rounded-2xl p-6 transition-all duration-300;
+    box-shadow: var(--shadow-primary);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow), var(--shadow-accent);
+  }
+
+  .mood-chip {
+    @apply bg-primary/20 border border-primary/30 rounded-2xl px-4 py-2 text-primary-foreground;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+  }
+
+  .mood-chip:hover {
+    @apply bg-primary/30 border-primary/50;
+    transform: translateY(-2px);
+  }
+
+  .nav-panel {
+    @apply bg-background/95 backdrop-blur-lg border-r border-border;
+  }
+
+  /* Scrollbar utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom gradient backgrounds */
+  .gradient-bg {
+    background: var(--gradient-background);
+  }
+
+  /* Focus states for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Three.js Hero Component Styles */
+  .hero-container {
+    position: relative;
+    width: 100vw;
+    height: 300vh; /* 3x viewport height for scrolling */
+    overflow: hidden;
+  }
+
+  .hero-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .side-menu {
+    position: fixed;
+    top: 50%;
+    left: 2rem;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .menu-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .menu-icon span {
+    height: 2px;
+    background: white;
+    border-radius: 1px;
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 0.875rem;
+    letter-spacing: 0.25rem;
+    color: white;
+    opacity: 0.7;
+  }
+
+  .hero-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-content {
+      padding: 0 2rem;
+    }
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .subtitle-line {
+    margin-bottom: 0.5rem;
+  }
+
+  .scroll-progress {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    z-index: 100;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .scroll-progress {
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+  }
+
+  .scroll-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25rem;
+    color: white;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    width: 120px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .progress-track {
+      width: 200px;
+      height: 10px;
+      border-radius: 5px;
+    }
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: white;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    min-height: 2px;
+  }
+
+  .section-counter {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+
+  .scroll-sections {
+    position: relative;
+    z-index: 5;
+  }
+
+  .content-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 2rem;
+  }
+
+  .title-char {
+    display: inline-block;
+  }
+
+  /* Custom Launch Button Styles */
+  .custom-launch-button {
+    display: flex;
+    align-items: center;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 17px;
+    padding: 0.8em 0.9em;
+    color: white;
+    background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    border: none;
+    letter-spacing: 0.05em;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  @media (min-width: 640px) {
+    .custom-launch-button {
+      padding: 0.8em 1.3em 0.8em 0.9em;
+    }
+  }
+
+  .custom-launch-button svg {
+    margin-right: 3px;
+    transform: rotate(30deg);
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .custom-launch-button span {
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .custom-launch-button:hover svg {
+    transform: translateX(5px) rotate(90deg);
+  }
+
+  .custom-launch-button:hover span {
+    transform: translateX(7px);
+  }
+
+  .custom-launch-button:hover {
+    background: linear-gradient(to right, #1a1a2e, #16213e, #0f3460);
+    box-shadow: 0 4px 15px rgba(48, 43, 99, 0.3);
+  }
+}
